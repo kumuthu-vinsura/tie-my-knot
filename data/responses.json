@@ -1,0 +1,103 @@
+{
+  "_comment": "This file stores RSVP responses and locked assignments per family, keyed by token.",
+  "QtCjYCjtgd4": {
+    "token": "QtCjYCjtgd4",
+    "family_id": "F001",
+    "rsvp_count": 5,
+    "table_assignments": [
+      [
+        "T2",
+        5
+      ]
+    ],
+    "submitted_at": "2025-08-31T21:37:19.779413"
+  },
+  "NP6C_Yu6Kck": {
+    "token": "NP6C_Yu6Kck",
+    "family_id": "F006",
+    "rsvp_count": 2,
+    "table_assignments": [
+      [
+        "T1",
+        2
+      ]
+    ],
+    "submitted_at": "2025-08-31T21:37:19.779434"
+  },
+  "vqwymS43oZ0": {
+    "token": "vqwymS43oZ0",
+    "family_id": "F002",
+    "rsvp_count": 1,
+    "table_assignments": [
+      [
+        "T2",
+        1
+      ]
+    ],
+    "submitted_at": "2025-08-31T21:37:19.779419"
+  },
+  "KPwQzuDHQXw": {
+    "token": "KPwQzuDHQXw",
+    "family_id": "F008",
+    "rsvp_count": 3,
+    "table_assignments": [
+      [
+        "T2",
+        2
+      ],
+      [
+        "T1",
+        1
+      ]
+    ],
+    "submitted_at": "2025-08-31T21:37:19.779441"
+  },
+  "60nAcRBfvPo": {
+    "token": "60nAcRBfvPo",
+    "family_id": "F003",
+    "rsvp_count": 5,
+    "table_assignments": [
+      [
+        "T3",
+        5
+      ]
+    ],
+    "submitted_at": "2025-08-31T21:37:19.779423"
+  },
+  "OcO2vj8Uh7s": {
+    "token": "OcO2vj8Uh7s",
+    "family_id": "F004",
+    "rsvp_count": 2,
+    "table_assignments": [
+      [
+        "T4",
+        2
+      ]
+    ],
+    "submitted_at": "2025-08-31T21:37:19.779427"
+  },
+  "TO7yjvFmXYU": {
+    "token": "TO7yjvFmXYU",
+    "family_id": "F005",
+    "rsvp_count": 4,
+    "table_assignments": [
+      [
+        "T5",
+        4
+      ]
+    ],
+    "submitted_at": "2025-08-31T21:37:19.779431"
+  },
+  "1i3ANfqRxc4": {
+    "token": "1i3ANfqRxc4",
+    "family_id": "F007",
+    "rsvp_count": 5,
+    "table_assignments": [
+      [
+        "T1",
+        5
+      ]
+    ],
+    "submitted_at": "2025-08-31T21:37:19.779438"
+  }
+}

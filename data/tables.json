@@ -1,0 +1,42 @@
+[
+  {
+    "id": "T1",
+    "name": "Bride Family - 1",
+    "group": "Bride Family",
+    "capacity": 8,
+    "reserved": 0,
+    "locked": false
+  },
+  {
+    "id": "T2",
+    "name": "Bride Family - 2",
+    "group": "Bride Family",
+    "capacity": 8,
+    "reserved": 0,
+    "locked": false
+  },
+  {
+    "id": "T3",
+    "name": "Groom Family - 1",
+    "group": "Groom Family",
+    "capacity": 8,
+    "reserved": 0,
+    "locked": false
+  },
+  {
+    "id": "T4",
+    "name": "Friends - 1",
+    "group": "Friends",
+    "capacity": 10,
+    "reserved": 0,
+    "locked": false
+  },
+  {
+    "id": "T5",
+    "name": "Friends - 2",
+    "group": "Friends",
+    "capacity": 10,
+    "reserved": 0,
+    "locked": false
+  }
+]

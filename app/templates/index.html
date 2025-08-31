@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wedding Seating Planner</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fira-code@6.2.0/distr/fira_code.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1 class="cursor">Wedding Seating Terminal</h1>
+    <nav>
+      <a href="{{ url_for('seating.export_assignment') }}">$ export-assignment.csv</a>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">
+            <span class="command-prompt">$</span> {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="dashboard">
+    <div class="column">
+      <h2>Tables & Fill</h2>
+      <table>
+        <thead>
+          <tr><th>Group</th><th>Table</th><th>Cap</th><th>Reserved</th><th>Used</th><th>Remaining</th></tr>
+        </thead>
+        <tbody>
+          {% for row in report.per_table %}
+          <tr>
+            <td>{{ row.group }}</td>
+            <td>{{ row.table_name }}</td>
+            <td>{{ row.capacity }}</td>
+            <td>{{ row.reserved }}</td>
+            <td>{{ row.used }}</td>
+            <td>{{ row.remaining }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      {% if report.conflicts %}
+      <div class="conflicts">
+        <h3>Conflicts</h3>
+        <ul>
+          {% for c in report.conflicts %}
+            <li>
+              <strong>{{ c.type }}</strong> — {{ c.reason }}
+              {% if c.family %} (Family: {{ c.family }}){% endif %}
+              {% if c.group %} [Group: {{ c.group }}]{% endif %}
+              {% if c.locked_table_id %} [Locked Table: {{ c.locked_table_id }}]{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="column">
+      <h2>Families (RSVP editable, Group locked)</h2>
+      <table>
+        <thead>
+          <tr><th>Family</th><th>Group</th><th>Limit</th><th>RSVP</th><th>Assigned Table</th><th>Save</th></tr>
+        </thead>
+        <tbody>
+          {% for fam in families %}
+          <tr>
+            <td>{{ fam.primary_contact }}</td>
+            <td><code>{{ fam.group }}</code></td>
+            <td>{{ fam.max_allowed }}</td>
+            <td>
+              <form method="post" action="{{ url_for('seating.rsvp_token', token=fam.token) }}">
+                <input type="number" min="0" max="{{ fam.max_allowed }}" name="rsvp_count" value="{{ fam.rsvp_count }}">
+            </td>
+            <td>
+              {% set splits = assignment.get(fam.id, []) %}
+              {% if splits and splits|length > 0 %}
+                <ul style="margin:0; padding-left: 1em;">
+                  {% for tid, count in splits %}
+                    {% set tname = None %}
+                    {% for tgroup, tlist in groups.items() %}
+                      {% for t in tlist %}
+                        {% if t.id == tid %}{% set tname = t.name %}{% endif %}
+                      {% endfor %}
+                    {% endfor %}
+                    <li>{{ tname or tid }} ({{ count }})</li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                –
+              {% endif %}
+            </td>
+            <td><button type="submit">Save</button></td>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span class="command-prompt">$ </span><span class="typing-text">wedding-seating --version</span>
+    <div>Wedding Seating Terminal v1.0.0 | © 2025 Wedding Portal</div>
+  </footer>
+  
+  <script>
+    // Add typing animation for a terminal feel
+    document.addEventListener('DOMContentLoaded', function() {
+      const tables = document.querySelectorAll('table');
+      
+      // Make tables responsive
+      tables.forEach(table => {
+        const wrapper = document.createElement('div');
+        wrapper.style.overflowX = 'auto';
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      });
+      
+      // Add terminal prompt to each table row
+      document.querySelectorAll('tbody tr').forEach(row => {
+        const firstCell = row.querySelector('td');
+        if (firstCell) {
+          firstCell.innerHTML = `<span style="color: #238636">></span> ${firstCell.innerHTML}`;
+        }
+      });
+      
+      // Add flickering cursor effect to h1
+      const headerText = document.querySelector('h1');
+      if (headerText.classList.contains('cursor')) {
+        setInterval(() => {
+          headerText.style.opacity = (Math.random() > 0.98) ? '0.8' : '1';
+        }, 100);
+      }
+    });
+  </script>
+</body>
+</html>

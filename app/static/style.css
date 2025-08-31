@@ -1,0 +1,350 @@
+* { 
+  box-sizing: border-box; 
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-color: #0d1117;
+  --text-color: #58a6ff;
+  --header-bg: #161b22;
+  --secondary-text: #8b949e;
+  --border-color: #30363d;
+  --success-color: #238636;
+  --error-color: #f85149;
+  --warning-color: #e3b341;
+  --input-bg: #0d1117;
+  --button-bg: #238636;
+  --button-hover: #2ea043;
+  --table-bg: #161b22;
+  --table-alt-bg: #1c2128;
+}
+
+body { 
+  font-family: 'Fira Code', 'Courier New', monospace; 
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  margin: 0; 
+  padding: 0;
+}
+
+header { 
+  background: var(--header-bg); 
+  padding: 16px 20px; 
+  border-bottom: 1px solid var(--border-color); 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+}
+
+h1, h2, h3 { 
+  color: var(--text-color);
+  font-weight: normal;
+}
+
+h1 { 
+  margin: 0; 
+  font-size: 22px; 
+  display: flex;
+  align-items: center;
+}
+
+h1::before {
+  content: "$ ";
+  margin-right: 8px;
+  color: var(--success-color);
+}
+
+h2::before {
+  content: "> ";
+  color: var(--success-color);
+}
+
+nav a { 
+  text-decoration: none; 
+  padding: 8px 12px; 
+  border: 1px solid var(--border-color); 
+  border-radius: 6px; 
+  color: var(--text-color);
+  background-color: var(--header-bg);
+  transition: all 0.2s ease;
+}
+
+nav a:hover {
+  background-color: var(--border-color);
+}
+
+section.dashboard { 
+  display: flex; 
+  flex-wrap: wrap;
+  gap: 20px; 
+  padding: 20px; 
+}
+
+.column { 
+  flex: 1; 
+  min-width: 300px;
+  margin-bottom: 20px;
+}
+
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  background: var(--table-bg); 
+  border: 1px solid var(--border-color);
+  margin-bottom: 20px;
+  overflow-x: auto;
+  display: block;
+}
+
+th, td { 
+  border: 1px solid var(--border-color); 
+  padding: 8px 10px; 
+  text-align: left; 
+  color: var(--text-color);
+}
+
+th { 
+  background: var(--header-bg); 
+  color: var(--secondary-text);
+}
+
+tr:nth-child(even) {
+  background-color: var(--table-alt-bg);
+}
+
+.flash-container { 
+  padding: 10px 20px; 
+}
+
+.flash { 
+  padding: 12px 16px; 
+  border-radius: 6px; 
+  margin-bottom: 12px; 
+  border-left: 4px solid;
+}
+
+.flash.success { 
+  background: rgba(35, 134, 54, 0.2); 
+  border-color: var(--success-color); 
+  color: #8bda9e;
+}
+
+.flash.error { 
+  background: rgba(248, 81, 73, 0.2); 
+  border-color: var(--error-color); 
+  color: #f9a8a5;
+}
+
+.flash.warning { 
+  background: rgba(227, 179, 65, 0.2); 
+  border-color: var(--warning-color); 
+  color: #f0d698;
+}
+
+footer { 
+  padding: 12px 20px; 
+  border-top: 1px solid var(--border-color); 
+  color: var(--secondary-text); 
+  font-size: 14px;
+  text-align: center;
+}
+
+code { 
+  background: rgba(88, 166, 255, 0.1); 
+  padding: 2px 4px; 
+  border-radius: 4px; 
+  color: var(--text-color);
+}
+
+button { 
+  padding: 8px 12px; 
+  border: none;
+  background: var(--button-bg); 
+  color: #fff;
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-family: 'Fira Code', 'Courier New', monospace;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--button-hover);
+}
+
+input[type=number] { 
+  width: 80px; 
+  padding: 8px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-color);
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+/* Terminal-specific elements */
+.terminal-container {
+  background-color: rgba(88, 166, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.terminal-header {
+  color: var(--success-color);
+  font-weight: bold;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.terminal-form {
+  padding: 10px 0;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.command-input {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.command-prompt {
+  color: var(--success-color);
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+.terminal-button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  background-color: var(--button-bg);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.terminal-button:hover {
+  background-color: var(--button-hover);
+}
+
+.terminal-list {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 15px 0;
+}
+
+.terminal-list li {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.typing-text {
+  overflow: hidden;
+  border-right: 3px solid var(--success-color);
+  white-space: nowrap;
+  animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: var(--success-color); }
+}
+
+/* Blinking cursor animation */
+.cursor::after {
+  content: '|';
+  color: var(--text-color);
+  animation: blink 1s step-end infinite;
+  margin-left: 5px;
+}
+
+@keyframes blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Responsive Styles */
+@media (max-width: 900px) {
+  section.dashboard { 
+    flex-direction: column; 
+  }
+  
+  .column {
+    min-width: 100%;
+  }
+  
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  table {
+    max-width: 100%;
+  }
+}
+
+/* Make form elements more responsive */
+@media (max-width: 600px) {
+  input, button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  
+  input[type=number] {
+    width: 100%;
+  }
+}
+
+.conflicts {
+  background-color: rgba(248, 81, 73, 0.1);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--error-color);
+  padding: 15px;
+  border-radius: 6px;
+  margin-top: 20px;
+}
+
+.conflicts h3 {
+  color: var(--error-color);
+  margin-bottom: 10px;
+}
+
+.conflicts ul {
+  list-style-type: none;
+  padding-left: 10px;
+}
+
+.conflicts li {
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.conflicts li:before {
+  content: "!";
+  position: absolute;
+  left: 0;
+  color: var(--error-color);
+  font-weight: bold;
+}

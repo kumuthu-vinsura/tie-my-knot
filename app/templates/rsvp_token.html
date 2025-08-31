@@ -1,0 +1,131 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSVP - Wedding Seating Terminal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fira-code@6.2.0/distr/fira_code.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1 class="cursor">RSVP@{{ fam.primary_contact }}</h1>
+  </header>
+  <main style="max-width: 800px; margin: 0 auto; padding: 20px;">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">
+              <span class="command-prompt">$</span> {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% if prev %}
+      {% if not_fully_seated %}
+        <div class="flash error">
+          <b>$ ERROR: Not enough seats available for your request</b><br>
+          <p>Please contact the person who invited you for help.</p>
+          <ul class="terminal-list">
+            {% for tname, count in split_display %}
+              <li><span class="command-prompt">></span> <b>Table:</b> {{ tname }} &mdash; <b>Seats:</b> {{ count }}</li>
+            {% endfor %}
+            <li><span class="command-prompt">></span> <b>Total RSVP requested:</b> {{ prev.rsvp_count }}</li>
+            <li><span class="command-prompt">></span> <b>Total seats assigned:</b> {{ split_display|sum(attribute=1) }}</li>
+          </ul>
+        </div>
+      {% else %}
+        <div class="flash success">
+          <b>$ SUCCESS: RSVP submitted successfully</b><br>
+          <p>Your table assignment:</p>
+          <ul class="terminal-list">
+            {% for tname, count in split_display %}
+              <li><span class="command-prompt">></span> <b>Table:</b> {{ tname }} &mdash; <b>Seats:</b> {{ count }}</li>
+            {% endfor %}
+            <li><span class="command-prompt">></span> <b>Total RSVP:</b> {{ prev.rsvp_count }}</li>
+          </ul>
+          <p>If you need to change your RSVP, please contact the event organizer.</p>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="terminal-container">
+        <div class="terminal-header">
+          <span class="command-prompt">$</span> submit-rsvp --family="{{ fam.primary_contact }}" --token="{{ fam.token }}"
+        </div>
+        <form method="post" class="terminal-form">
+          <div class="form-group">
+            <label for="rsvp_count">Enter number of attendees (max {{ fam.max_allowed }}):</label><br>
+            <div class="command-input">
+              <span class="command-prompt">$</span>
+              <input type="number" min="0" max="{{ fam.max_allowed }}" name="rsvp_count" value="{{ fam.rsvp_count }}" required>
+            </div>
+          </div>
+          <button type="submit" class="terminal-button">Submit RSVP</button>
+        </form>
+      </div>
+      {% if split_display %}
+        <div class="flash success" style="margin-top: 20px;">
+          <b>$ INFO: Current table assignment</b>
+          <ul class="terminal-list">
+            {% for tname, count in split_display %}
+              <li><span class="command-prompt">></span> <b>Table:</b> {{ tname }} &mdash; <b>Seats:</b> {{ count }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endif %}
+  </main>
+  <footer>
+    <span class="command-prompt">$ </span><span class="typing-text">echo "Thank you for your RSVP"</span>
+    <div>Wedding Seating Terminal v1.0.0 | © 2025 Wedding Portal</div>
+  </footer>
+  
+  <script>
+    // Terminal-style animations
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add typing animation effect
+      const headerText = document.querySelector('h1');
+      if (headerText.classList.contains('cursor')) {
+        setInterval(() => {
+          headerText.style.opacity = (Math.random() > 0.98) ? '0.8' : '1';
+        }, 100);
+      }
+      
+      // Add some additional terminal styling
+      const terminalContainer = document.querySelector('.terminal-container');
+      if (terminalContainer) {
+        terminalContainer.style.border = '1px solid var(--border-color)';
+        terminalContainer.style.borderRadius = '6px';
+        terminalContainer.style.padding = '15px';
+        terminalContainer.style.backgroundColor = 'rgba(88, 166, 255, 0.05)';
+      }
+      
+      // Add terminal list styling
+      const terminalLists = document.querySelectorAll('.terminal-list');
+      terminalLists.forEach(list => {
+        list.style.listStyleType = 'none';
+        list.style.paddingLeft = '10px';
+        list.style.margin = '10px 0';
+      });
+      
+      // Style form elements
+      const commandInputs = document.querySelectorAll('.command-input');
+      commandInputs.forEach(input => {
+        input.style.display = 'flex';
+        input.style.alignItems = 'center';
+        input.style.marginTop = '5px';
+      });
+      
+      const commandPrompts = document.querySelectorAll('.command-prompt');
+      commandPrompts.forEach(prompt => {
+        prompt.style.color = '#238636';
+        prompt.style.marginRight = '8px';
+        prompt.style.fontWeight = 'bold';
+      });
+    });
+  </script>
+</body>
+</html>
